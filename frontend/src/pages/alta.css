@@ -1,0 +1,39 @@
+/* Estilos del formulario de Alta */
+.alta {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  border: 3px solid var(--tinta);
+  box-shadow: 12px 12px 0 var(--tinta);
+  background: var(--papel);
+}
+.alta-cartel {
+  padding: 40px 32px;
+  background: var(--terracota);
+  color: var(--papel);
+  border-right: 3px solid var(--tinta);
+}
+.alta-cartel h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+.alta-cartel .kicker { background: var(--tinta); color: var(--mostaza); }
+.alta-cartel ul { padding-left: 18px; margin: 24px 0 0; }
+.alta-cartel li { margin-bottom: 8px; }
+
+.alta-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 24px;
+  padding: 40px 36px;
+}
+.alta-form .ancho { grid-column: 1 / -1; }
+.alta-form textarea { resize: vertical; }
+.alta-form .campo input,
+.alta-form .campo select,
+.alta-form .campo textarea { width: 100%; }
+.campo select[aria-invalid='true'],
+.campo textarea[aria-invalid='true'] { border-color: var(--terracota); background: #fdeee8; }
+.ayuda { font-size: .85rem; color: var(--tenue); }
+
+@media (max-width: 860px) {
+  .alta { grid-template-columns: 1fr; }
+  .alta-cartel { border-right: 0; border-bottom: 3px solid var(--tinta); }
+  .alta-form { grid-template-columns: 1fr; }
+}

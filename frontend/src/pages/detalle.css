@@ -1,0 +1,128 @@
+/* Estilos de Detalle */
+.migas {
+  font-family: var(--mono);
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin: 0 0 18px;
+}
+.migas a { color: var(--terracota); font-weight: 700; }
+
+.ficha-grande {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  background: var(--papel);
+  border: 3px solid var(--tinta);
+  box-shadow: 12px 12px 0 var(--tinta);
+}
+.ficha-principal { padding: 40px; }
+.ficha-principal h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); margin-bottom: 24px; }
+.ficha-principal h2 {
+  margin: 28px 0 8px;
+  font-family: var(--mono);
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--tenue);
+}
+.ficha-principal p { margin: 0; font-size: 1.1rem; white-space: pre-line; }
+.tenue { color: var(--tenue); font-style: italic; }
+
+/* Columna de datos */
+.ficha-datos {
+  margin: 0;
+  padding: 40px 32px;
+  background: var(--verde);
+  color: var(--papel);
+  border-left: 3px solid var(--tinta);
+}
+.ficha-datos div { padding: 12px 0; border-bottom: 2px dashed rgba(255, 250, 240, .25); }
+.ficha-datos div:last-child { border-bottom: 0; }
+.ficha-datos dt {
+  font-family: var(--mono);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--mostaza);
+}
+.ficha-datos dd { margin: 2px 0 0; font-weight: 600; font-size: 1.1rem; }
+.ficha-datos .horas-grandes { font-family: var(--serif); font-weight: 900; font-size: 3.4rem; line-height: 1; }
+
+/* Sello grande en la esquina */
+.sello-grande {
+  position: absolute;
+  top: -22px;
+  right: 30%;
+  padding: 8px 18px;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  color: var(--terracota);
+  background: var(--papel);
+  border: 4px double currentColor;
+  transform: rotate(-8deg);
+}
+.sello-grande.ok { color: var(--verde); }
+.sello-grande.no { color: #b3121f; }
+
+/* Aviso de rechazo */
+.motivo-rechazo {
+  margin: -8px 0 20px;
+  padding: 14px 18px;
+  background: #fbe3e1;
+  border: 3px solid #b3121f;
+  color: #7a0c15;
+  font-size: 1.05rem;
+}
+.motivo-rechazo small { display: block; margin-top: 4px; color: var(--tinta); }
+
+/* Panel de revisión del admin */
+.revision {
+  margin-top: 36px;
+  padding: 22px;
+  background: var(--fondo);
+  border: 3px dashed var(--tinta);
+}
+.revision h2 { margin-top: 0 !important; }
+.revision-botones { display: flex; flex-wrap: wrap; gap: 12px; }
+.revision button {
+  padding: 10px 16px;
+  font-weight: 700;
+  border: 3px solid var(--tinta);
+  cursor: pointer;
+}
+.revision button:disabled { opacity: .4; cursor: not-allowed; }
+.revision .aprobar { background: var(--verde); color: var(--papel); }
+.revision .rechazar { background: #b3121f; color: var(--papel); }
+.revision .boton-borde { background: var(--papel); color: var(--tinta); }
+.revision-motivo { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+.revision-motivo span {
+  font-family: var(--mono);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.revision-motivo input { padding: 10px; border: 3px solid var(--tinta); font: inherit; }
+
+.evidencia {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 10px 16px;
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--mostaza);
+  border: 3px solid var(--tinta);
+  text-decoration: none;
+}
+.evidencia:hover { background: var(--tinta); color: var(--mostaza); }
+
+.ficha-acciones { display: flex; gap: 16px; margin-top: 36px; }
+
+@media (max-width: 800px) {
+  .ficha-grande { grid-template-columns: 1fr; }
+  .ficha-datos { border-left: 0; border-top: 3px solid var(--tinta); }
+  .sello-grande { right: 16px; }
+}

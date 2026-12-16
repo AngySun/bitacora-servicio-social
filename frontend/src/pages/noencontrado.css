@@ -1,0 +1,30 @@
+/* Página 404 */
+.no-encontrado {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+  text-align: center;
+  overflow: hidden;
+}
+.no-encontrado-numero {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(9rem, 28vw, 20rem);
+  line-height: .85;
+  color: transparent;
+  -webkit-text-stroke: 4px var(--tinta);
+  text-shadow: 12px 12px 0 var(--mostaza);
+  transform: rotate(-4deg);
+}
+.no-encontrado h1 { margin-top: 24px; }
+.no-encontrado p { font-size: 1.15rem; color: var(--tenue); margin: 0 0 28px; }
+.no-encontrado .estampa {
+  position: absolute;
+  top: 18%;
+  right: 12%;
+  font-size: 1.1rem;
+  padding: 6px 16px;
+  background: var(--papel);
+  transform: rotate(12deg);
+}

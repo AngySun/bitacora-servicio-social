@@ -1,0 +1,59 @@
+/* Animaciones para que la app se sienta viva */
+
+/* Cada página entra subiendo un poquito */
+.hoja > * { animation: aparecer .45s ease-out both; }
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+/* Las filas de la tabla aparecen una tras otra */
+tbody tr { animation: aparecer .4s ease-out both; }
+tbody tr:nth-child(1) { animation-delay: .05s; }
+tbody tr:nth-child(2) { animation-delay: .1s; }
+tbody tr:nth-child(3) { animation-delay: .15s; }
+tbody tr:nth-child(4) { animation-delay: .2s; }
+tbody tr:nth-child(5) { animation-delay: .25s; }
+tbody tr:nth-child(6) { animation-delay: .3s; }
+tbody tr:nth-child(7) { animation-delay: .35s; }
+tbody tr:nth-child(8) { animation-delay: .4s; }
+tbody tr:nth-child(n+9) { animation-delay: .45s; }
+
+/* El número de horas acumuladas "cae" con un golpe */
+.contador-numero { animation: golpe .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes golpe {
+  from { transform: scale(1.6) rotate(-10deg); opacity: 0; }
+}
+
+/* Sello gigante al registrar una actividad */
+.sello-recien {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: desvanecer .5s ease-in 1.6s both;
+}
+.sello-recien span {
+  padding: 14px 34px;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: clamp(2rem, 7vw, 4.5rem);
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  color: var(--verde);
+  background: rgba(255, 250, 240, .92);
+  border: 8px double currentColor;
+  animation: estampar .45s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+@keyframes estampar {
+  from { transform: scale(3) rotate(4deg); opacity: 0; }
+  to { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+@keyframes desvanecer {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; }
+}

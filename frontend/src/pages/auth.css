@@ -1,0 +1,89 @@
+/* Estilos de Login y Registro */
+.auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 980px;
+  margin: 0 auto;
+  border: 3px solid var(--tinta);
+  box-shadow: 12px 12px 0 var(--tinta);
+  background: var(--papel);
+}
+
+/* Panel de color con el mensaje grande */
+.auth-cartel {
+  position: relative;
+  overflow: hidden;
+  padding: 44px 36px;
+  background: var(--verde);
+  color: var(--papel);
+  border-right: 3px solid var(--tinta);
+}
+.auth-cartel.mostaza { background: var(--mostaza); color: var(--tinta); }
+.auth-cartel h1 { font-size: clamp(2.6rem, 5vw, 4rem); margin-bottom: 18px; }
+.auth-cartel p { font-size: 1.1rem; max-width: 22em; opacity: .9; }
+.auth-cartel .kicker { background: var(--mostaza); color: var(--tinta); }
+.auth-cartel.mostaza .auth-fondo { -webkit-text-stroke-color: var(--tinta); }
+.auth-cartel.mostaza .kicker { background: var(--tinta); color: var(--mostaza); }
+
+/* Número gigante de fondo */
+.auth-fondo {
+  position: absolute;
+  right: -20px;
+  bottom: -40px;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 13rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 3px var(--papel);
+  opacity: .3;
+  pointer-events: none;
+}
+
+/* Sello tipo "ENTRADA" */
+.auth-sello {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 6px 14px;
+  font-family: var(--mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  border: 3px double currentColor;
+  transform: rotate(-6deg);
+}
+
+/* Formulario */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 44px 36px;
+}
+.auth-form h2 { margin-bottom: 4px; }
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo label {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.campo input[aria-invalid='true'] { border-color: var(--terracota); background: #fdeee8; }
+.error-campo { color: var(--terracota); font-weight: 600; font-size: .9rem; }
+.auth-form button { margin-top: 6px; align-self: flex-start; }
+.auth-nota { margin: 6px 0 0; color: var(--tenue); }
+.auth-nota a { font-weight: 700; }
+
+/* Animación de "sacudida" cuando hay error */
+.sacudir { animation: sacudir .4s; }
+@keyframes sacudir {
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+@media (max-width: 800px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth-cartel { border-right: 0; border-bottom: 3px solid var(--tinta); }
+  .auth-fondo { font-size: 9rem; }
+}
